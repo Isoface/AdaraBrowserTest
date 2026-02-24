@@ -273,8 +273,9 @@ private suspend fun banesco(browser: BrowserSession, page: PageSession) {
 	println(">>>>>>>>>>>>>>>>>>> 7")
 	
 	// -- confirm
-	delay(1_250) // the website seems to enforce a wait here for the button to work
+	delay(1_500) // the website seems to enforce a wait here for the button to work
 	page.clickOnNode(
+		method = NodeClickMethod.SCRIPT,
 		nodeId = page.dom.awaitNode(selector = "#butonPago") {
 			frameSelector = "#ctl00_cp_frmAplicacion"
 		}
